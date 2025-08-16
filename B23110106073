@@ -1,0 +1,149 @@
+CREATE TABLE departments (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50),
+    location VARCHAR(50)
+);
+
+CREATE TABLE employees (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50),
+    salary DECIMAL(10, 2),
+    dept_id INT,
+    hire_date DATE,
+    FOREIGN KEY (dept_id) REFERENCES departments(dept_id)
+);
+
+CREATE TABLE projects (
+    project_id INT PRIMARY KEY,
+    project_name VARCHAR(50),
+    budget DECIMAL(12, 2),
+    start_date DATE,
+    end_date DATE
+);
+
+CREATE TABLE employee_projects (
+    emp_id INT,
+    project_id INT,
+    hours_worked INT,
+    PRIMARY KEY (emp_id, project_id),
+    FOREIGN KEY (emp_id) REFERENCES employees(emp_id),
+    FOREIGN KEY (project_id) REFERENCES projects(project_id)
+);
+INSERT INTO departments VALUES
+(1, 'HR', 'New York'),
+(2, 'Finance', 'Chicago'),
+(3, 'IT', 'San Francisco'),
+(4, 'Marketing', 'Los Angeles'),
+(5, 'Sales', 'Houston'),
+(6, 'Legal', 'Boston'),
+(7, 'Operations', 'Seattle'),
+(8, 'R&D', 'Austin'),
+(9, 'Support', 'Denver'),
+(10, 'Admin', 'Miami'),
+(11, 'Procurement', 'Phoenix'),
+(12, 'Logistics', 'Atlanta'),
+(13, 'Training', 'Philadelphia'),
+(14, 'Security', 'San Diego'),
+(15, 'Design', 'Portland'),
+(16, 'Engineering', 'Detroit'),
+(17, 'QA', 'Minneapolis'),
+(18, 'Product', 'Dallas'),
+(19, 'Strategy', 'Orlando'),
+(20, 'Compliance', 'Las Vegas');
+SELECT * FROM  departments ;
+
+INSERT INTO employees VALUES
+(101, 'Alice', 70000, 3, '2020-01-15'),
+(102, 'Bob', 65000, 2, '2019-03-22'),
+(103, 'Charlie', 72000, 3, '2021-07-01'),
+(104, 'Diana', 60000, 1, '2018-11-30'),
+(105, 'Ethan', 80000, 4, '2022-05-10'),
+(106, 'Fiona', 75000, 5, '2020-09-18'),
+(107, 'George', 67000, 6, '2017-06-25'),
+(108, 'Hannah', 71000, 7, '2021-02-14'),
+(109, 'Ian', 69000, 8, '2019-12-05'),
+(110, 'Jane', 73000, 9, '2020-08-20'),
+(111, 'Kyle', 78000, 10, '2022-01-01'),
+(112, 'Laura', 64000, 11, '2018-04-12'),
+(113, 'Mike', 77000, 12, '2021-10-30'),
+(114, 'Nina', 66000, 13, '2019-07-07'),
+(115, 'Oscar', 79000, 14, '2020-03-03'),
+(116, 'Paula', 81000, 15, '2022-06-06'),
+(117, 'Quinn', 85000, 16, '2021-09-09'),
+(118, 'Rachel', 62000, 17, '2017-08-08'),
+(119, 'Steve', 83000, 18, '2020-12-12'),
+(120, 'Tina', 76000, 19, '2019-05-05');
+SELECT * FROM employees;
+
+INSERT INTO projects VALUES
+(201, 'Apollo', 500000, '2022-01-01', '2022-12-31'),
+(202, 'Zeus', 300000, '2021-03-01', '2021-09-30'),
+(203, 'Hermes', 450000, '2020-06-15', '2021-06-15'),
+(204, 'Athena', 600000, '2022-04-01', '2023-04-01'),
+(205, 'Poseidon', 350000, '2021-07-01', '2022-01-01'),
+(206, 'Hera', 400000, '2020-01-01', '2020-12-31'),
+(207, 'Artemis', 550000, '2022-05-01', '2023-05-01'),
+(208, 'Ares', 250000, '2019-09-01', '2020-03-01'),
+(209, 'Demeter', 300000, '2021-11-01', '2022-11-01'),
+(210, 'Hephaestus', 700000, '2023-01-01', '2023-12-31'),
+(211, 'Hestia', 200000, '2020-02-01', '2020-08-01'),
+(212, 'Dionysus', 480000, '2021-05-01', '2022-05-01'),
+(213, 'Helios', 520000, '2022-07-01', '2023-07-01'),
+(214, 'Selene', 310000, '2020-10-01', '2021-10-01'),
+(215, 'Eros', 330000, '2021-01-01', '2021-12-31'),
+(216, 'Gaia', 590000, '2022-03-01', '2023-03-01'),
+(217, 'Chronos', 620000, '2023-02-01', '2024-02-01'),
+(218, 'Nyx', 270000, '2020-05-01', '2021-05-01'),
+(219, 'Thanatos', 410000, '2021-08-01', '2022-08-01'),
+(220, 'Erebus', 380000, '2022-09-01', '2023-09-01');
+SELECT * FROM projects;
+
+INSERT INTO employee_projects VALUES
+(101, 201, 120),
+(102, 202, 100),
+(103, 203, 110),
+(104, 204, 130),
+(105, 205, 90),
+(106, 206, 150),
+(107, 207, 80),
+(108, 208, 95),
+(109, 209, 105),
+(110, 210, 115),
+(111, 211, 125),
+(112, 212, 135),
+(113, 213, 145),
+(114, 214, 155),
+(115, 215, 165),
+(116, 216, 175),
+(117, 217, 185),
+(118, 218, 195),
+(119, 219, 205),
+(120, 220, 215);
+SELECT * FROM employee_projects;
+
+--Part 1: Basic Joins
+SELECT e.emp_id, e.emp_name, e.salary, e.hire_date, d.dept_name FROM employees e
+LEFT JOIN departments d ON e.dept_id = d.dept_id;
+
+SELECT d.dept_id, d.dept_name, d.location, e.emp_id, e.emp_name FROM departments d
+LEFT JOIN employees e ON d.dept_id = e.dept_id;
+
+SELECT emp_id, emp_name, salary, hire_date FROM employees
+WHERE dept_id IS   NULL;
+-- SELECT emp_id, emp_name, salary, hire_date FROM employees
+-- WHERE dept_id IS NOT  NULL;
+
+--Part 2: Complex Joins
+SELECT p.project_id, p.project_name, e.emp_name FROM projects p LEFT JOIN employee_projects ep ON
+p.project_id = ep.project_id LEFT JOIN employees e ON ep.emp_id = e.emp_id;
+
+SELECT d.dept_id, d.dept_name, COALESCE(SUM(ep.hours_worked), 0) AS total_hours FROM departments d
+LEFT JOIN employees e ON d.dept_id = e.dept_id LEFT JOIN employee_projects ep ON e.emp_id = ep.emp_id GROUP BY 
+d.dept_id, d.dept_name;
+
+SELECT e.emp_id, e.emp_name FROM employees e LEFT JOIN employee_projects ep ON e.emp_id = ep.emp_id
+WHERE ep.project_id IS NULL;
+-- SELECT e.emp_id, e.emp_name FROM employees e LEFT JOIN employee_projects ep ON e.emp_id = ep.emp_id
+-- WHERE ep.project_id IS  NOT NULL;
+
+
